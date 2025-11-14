@@ -75,19 +75,12 @@ char	*ft_itoa(int n)
 	char		*res;
 
 	num = (long int)n;
+	res = malloc(digit_count(num) + 1);
+	if (!res)
+		return ((void *)0);
 	if (n < 0)
-	{
-		res = malloc(digit_count(num) + 1);
-		if (!res)
-			return ((void *)0);
 		neg_filler(res, num, digit_count(num));
-	}
-	else if (n >= 0)
-	{
-		res = malloc(digit_count(num) + 1);
-		if (!res)
-			return ((void *)0);
+	else
 		pos_filler(res, num, digit_count(num));
-	}
 	return (res);
 }
